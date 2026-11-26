@@ -1,0 +1,31 @@
+{
+  "modelo": "arvore_decisao",
+  "variante": "t2",
+  "pr_auc": 0.0018645459056535157,
+  "f1": 0.0,
+  "acc_balanceada": 0.49995575136112663,
+  "limiar_val": 0.9957348108291626,
+  "alertas_no_limiar": 184,
+  "recall@10": 0.0,
+  "recall@20": 0.0,
+  "recall@50": 0.0,
+  "horizonte": {
+    "y_h1": {
+      "pr_auc": 0.0007708444779760593,
+      "recall@50": 0.0
+    },
+    "y_h2": {
+      "pr_auc": 0.0010485127703578837,
+      "recall@50": 0.0
+    },
+    "y_h3": {
+      "pr_auc": 0.0006487933554753138,
+      "recall@50": 0.0
+    },
+    "y_h4": {
+      "pr_auc": 0.001004982741170666,
+      "recall@50": 0.0
+    }
+  },
+  "n_features": 112
+}

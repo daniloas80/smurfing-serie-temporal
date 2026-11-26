@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# projeto
+.venv*/
+data_processed/
+data_links/
+modelos/
+.DS_Store
+logs/

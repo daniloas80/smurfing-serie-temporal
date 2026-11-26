@@ -1,0 +1,11 @@
+{
+  "modelo": "1nn_dtw",
+  "variante": "bruto",
+  "n_referencia": 3301,
+  "n_consulta": 3102,
+  "positivos_consulta": 102,
+  "pr_auc_amostra": 0.6278015938882233,
+  "f1_amostra": 0.6195652173913043,
+  "acc_balanceada_amostra": 0.7752450980392157,
+  "segundos": 20.1
+}
