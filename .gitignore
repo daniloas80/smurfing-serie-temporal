@@ -229,3 +229,7 @@ data_links/
 modelos/
 .DS_Store
 logs/
+
+# relatorios, artigos e resultados nao fazem parte do codigo versionado
+relatorios/
+resultados_comites/

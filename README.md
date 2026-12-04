@@ -37,17 +37,45 @@ uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requi
 .venv/bin/python -m src.exp_tabulares   # baselines ingênuos, Árvore e XGBoost (4 variantes)
 .venv/bin/python -m src.exp_profundos   # redes neurais + DLinear (4 variantes)
 .venv/bin/python -m src.exp_dtw         # 1-NN + DTW em amostra estratificada
+.venv/bin/python -m src.exp_tabulares --sementes 1,2,3   # XGBoost no dado bruto, outras sementes
+.venv/bin/python -m src.exp_profundos --sementes 1,2,3   # redes no dado bruto, outras sementes
 .venv/bin/python -m src.consolidar      # tabelas e figuras
+# comitês de máquinas
+.venv/bin/python -m src.comites.via2 base          # 9 modelos da Etapa C, 4 variantes
+.venv/bin/python -m src.comites.via2 bagging
+.venv/bin/python -m src.comites.via3 individuais   # 10 famílias novas sobre o vetor achatado
+.venv/bin/python -m src.comites.via3 bagging
+.venv/bin/python -m src.comites.heterogeneos       # votação e stacking
+.venv/bin/python -m src.comites.consolidar         # quadro comparativo
 ```
 
 Sementes fixas (`SEED = 42`); `--sementes 1,2,3` repete XGBoost e redes no dado bruto para medir a variação.
+A reprodução completa ocupa cerca de 12 GB em `data_processed/` (scores da Etapa C e dos comitês).
+
+## Google Colab
+
+Os mesmos passos estão em notebooks prontos para o Colab, em `notebooks/`. Execute-os em ordem: cada um monta
+o Google Drive, clona este repositório em `MyDrive/smurfing-serie-temporal` e continua do ponto em que o
+anterior parou. O primeiro baixa o dataset do Kaggle, se ele ainda não estiver no Drive.
+
+| Notebook | Etapa |
+|---|---|
+| [01_dados_e_pipeline](https://colab.research.google.com/github/daniloas80/smurfing-serie-temporal/blob/main/notebooks/01_dados_e_pipeline.ipynb) | padrões, EDA, grade e base de sequências |
+| [02_modelos_tabulares_e_dtw](https://colab.research.google.com/github/daniloas80/smurfing-serie-temporal/blob/main/notebooks/02_modelos_tabulares_e_dtw.ipynb) | baselines, Árvore, XGBoost e 1-NN + DTW |
+| [03_modelos_profundos](https://colab.research.google.com/github/daniloas80/smurfing-serie-temporal/blob/main/notebooks/03_modelos_profundos.ipynb) | redes neurais e DLinear |
+| [04_consolidacao_etapa_c](https://colab.research.google.com/github/daniloas80/smurfing-serie-temporal/blob/main/notebooks/04_consolidacao_etapa_c.ipynb) | tabelas e figuras |
+| [05_comites](https://colab.research.google.com/github/daniloas80/smurfing-serie-temporal/blob/main/notebooks/05_comites.ipynb) | comitês (Via 2, Via 3, heterogêneos) |
+
+Os notebooks são gerados a partir de `src/` por `python notebooks/gerar_notebooks.py`; rode-o de novo após
+alterar o código.
 
 ## Estrutura
 
 | Caminho | Conteúdo |
 |---|---|
 | `src/` | código (pipeline, base de sequências, experimentos, avaliação) |
-| `relatorios/` | relatórios em Markdown por etapa e figuras |
+| `src/comites/` | comitês de máquinas (bagging, votação e stacking) |
+| `notebooks/` | os mesmos experimentos em notebooks para o Google Colab |
 | `resultados/` | métricas de cada execução (JSON) e históricos de treino |
 | `PLANO_ADEQUACAO.md` | plano de adequação ao enunciado do Trabalho Final |
 | `RASTREABILIDADE.md` | ligação de cada passo com o problema e com as técnicas da disciplina |
