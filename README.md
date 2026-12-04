@@ -4,7 +4,7 @@ Trabalho final da disciplina **Tópicos Especiais ESSC — IA Aplicada a Séries
 Autor: Danilo Silva.
 
 Pergunta: olhando as últimas 48h de atividade de uma conta (blocos de 6h), é possível prever se ela vai
-iniciar um padrão de **fan-out** (uma origem espalhando dinheiro para muitos destinos novos) nas próximas
+praticar um padrão de **fan-out** (uma origem espalhando dinheiro para muitos destinos novos) nas próximas
 6h, 12h, 18h e 24h?
 
 Dados: [AMLworld HI-Small](https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml)
